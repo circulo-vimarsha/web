@@ -141,6 +141,22 @@ p{max-width:none}
 .flogo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.flogo span{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.01em}
 .social{display:flex;gap:22px;justify-content:center;align-items:center}.social a{color:var(--muted);display:inline-flex;padding:6px}.social a:hover{color:var(--accent)}.social svg{width:22px;height:22px;display:block}
 .redes{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:12px}.redes a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}.redes a:hover{color:var(--accent)}.redes svg{width:22px;height:22px;flex:none;color:var(--accent)}.redes .h{color:var(--muted)}
+/* Vídeos: YouTube facades (the iframe only loads when someone presses play) */
+.vids{list-style:none;padding:0;margin:4px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vids.long{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.vids.long{grid-template-columns:minmax(0,1fr)}}
+.vid{margin:0}
+.vid .frame{position:relative;display:block;aspect-ratio:9/16;background:var(--tint);border:1px solid var(--accent);overflow:hidden}
+.vids.long .vid .frame{aspect-ratio:16/9}
+.vid .frame img,.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.vid .frame .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(123,30,43,.92);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.vid .frame:hover .play{transform:scale(1.08)}
+.vid .frame .play svg{width:24px;height:24px;margin-left:4px;fill:#fff}
+.vid figcaption{text-align:left;hyphens:none;font-family:var(--sans);font-size:14px;line-height:1.35;margin-top:7px}
+.vid figcaption a{color:var(--ink);text-decoration:none}.vid figcaption a:hover{color:var(--accent)}
+.listas{text-align:left;list-style:none;padding:0;margin:0;display:grid;gap:6px;font-family:var(--sans);font-size:15px}
+.listas a{color:var(--accent);font-weight:600;text-decoration:none}.listas a:hover{text-decoration:underline}.listas span{color:var(--muted)}
+.cta.two{gap:12px;flex-wrap:wrap}
 </style>
 <link rel="canonical" href="https://vimarsha.es/en/">
 <meta name="keywords" content="Kashmir Shaivism, Trika, nondual Tantra, Kaula Tantra, Śaiva-Śākta, Abhinavagupta, Utpaladeva, Sarvāmnāya, Sthaneshwar Timalsina, Indian philosophy, Madrid, Spain">
@@ -224,6 +240,7 @@ html.splash-on body{overflow:hidden}
   <div class="wrap">
     <a href="#about">About</a>
     <a href="#madrid">Vimarsha Madrid</a>
+    <a href="#videos">Videos</a>
     <a href="#find-us">Contact</a>
     <a href="#tradition">Tradition</a>
     <a href="#kula">Kula</a>
@@ -252,6 +269,19 @@ html.splash-on body{overflow:hidden}
         <p>Each gathering will be a time to cultivate together right reasoning (<i>sattarka</i>) and trust (<i>śraddhā</i>), nurturing a sense of community. Between sessions, study (<i>svādhyāya</i>) and practice (<i>sādhana</i>) will continue on our own, and the conversation will carry on online.</p>
         <p>All of our activities are entirely free of charge. Vimarsha Foundation is run by volunteers, and <strong>Vimarsha Madrid</strong> grows out of that same spirit of service (<i>sevā</i>).</p>
         <p>If you would like to take part, <a href="https://chat.whatsapp.com/JKWYyMYQgkK8vSnjDlA1gs" rel="noopener">join our WhatsApp group</a> or email us at <a href="mailto:contacto@vimarsha.es">contacto@vimarsha.es</a>.</p>
+      </div>
+    </section>
+
+    <section id="videos" aria-labelledby="h-videos">
+      <h2 id="h-videos">Videos</h2>
+      <div class="body">
+        <p>On our <a href="https://www.youtube.com/@vimarshaespana" target="_blank" rel="noopener">YouTube channel</a> we share excerpts of the teachings of <i>Ācārya</i> Sthaneshwar Timalsina with Spanish subtitles, taken from the classes and talks of <a href="https://www.youtube.com/channel/UC4wAYkt8_U1TJOfXkfpjAsw" target="_blank" rel="noopener">Vimarsha Foundation</a>. If you find them useful, please subscribe and like them: that helps them reach more people.</p>
+        <ul class="vids"><li><figure class="vid"><a class="frame" href="https://www.youtube.com/shorts/lPEE9Lrm8sI" data-yt="lPEE9Lrm8sI" target="_blank" rel="noopener" aria-label="Watch «Vimarsha Madrid: aprende con un mentor que sepa nadar» on YouTube"><img src="../blog/img/videos/b14-madrid.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a><figcaption><a href="https://www.youtube.com/shorts/lPEE9Lrm8sI" target="_blank" rel="noopener">Vimarsha Madrid: aprende con un mentor que sepa nadar</a></figcaption></figure></li><li><figure class="vid"><a class="frame" href="https://www.youtube.com/shorts/aIxl4wIGLYE" data-yt="aIxl4wIGLYE" target="_blank" rel="noopener" aria-label="Watch «<i>Dīkṣā</i>: con una sola mirada del <i>guru</i>» on YouTube"><img src="../blog/img/videos/b1-diksha.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a><figcaption><a href="https://www.youtube.com/shorts/aIxl4wIGLYE" target="_blank" rel="noopener"><i>Dīkṣā</i>: con una sola mirada del <i>guru</i></a></figcaption></figure></li><li><figure class="vid"><a class="frame" href="https://www.youtube.com/shorts/gMFxzzMZlN0" data-yt="gMFxzzMZlN0" target="_blank" rel="noopener" aria-label="Watch «<i>Śraddhā</i>: la devoción crece, el amor crece» on YouTube"><img src="../blog/img/videos/b2-sraddha.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a><figcaption><a href="https://www.youtube.com/shorts/gMFxzzMZlN0" target="_blank" rel="noopener"><i>Śraddhā</i>: la devoción crece, el amor crece</a></figcaption></figure></li><li><figure class="vid"><a class="frame" href="https://www.youtube.com/shorts/HCkm2yt0MmI" data-yt="HCkm2yt0MmI" target="_blank" rel="noopener" aria-label="Watch «Śivaísmo de Cachemira, herencia viva en el <i>Sarvāmnāya</i>» on YouTube"><img src="../blog/img/videos/b17-cachemira-sarvamnaya.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a><figcaption><a href="https://www.youtube.com/shorts/HCkm2yt0MmI" target="_blank" rel="noopener">Śivaísmo de Cachemira, herencia viva en el <i>Sarvāmnāya</i></a></figcaption></figure></li><li><figure class="vid"><a class="frame" href="https://www.youtube.com/shorts/Nqcm3tzdJu0" data-yt="Nqcm3tzdJu0" target="_blank" rel="noopener" aria-label="Watch «<i>Advaita Vedānta</i> y Tantra: dónde coinciden y dónde se separan» on YouTube"><img src="../blog/img/videos/b16-advaita-tantra.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a><figcaption><a href="https://www.youtube.com/shorts/Nqcm3tzdJu0" target="_blank" rel="noopener"><i>Advaita Vedānta</i> y Tantra: dónde coinciden y dónde se separan</a></figcaption></figure></li><li><figure class="vid"><a class="frame" href="https://www.youtube.com/shorts/xIAYOTX8jhA" data-yt="xIAYOTX8jhA" target="_blank" rel="noopener" aria-label="Watch «<i>Śabda</i> y <i>artha</i>: la palabra y su sentido» on YouTube"><img src="../blog/img/videos/b15-sabda-artha.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a><figcaption><a href="https://www.youtube.com/shorts/xIAYOTX8jhA" target="_blank" rel="noopener"><i>Śabda</i> y <i>artha</i>: la palabra y su sentido</a></figcaption></figure></li></ul>
+        <p>Full talks, subtitled:</p>
+        <ul class="vids long"><li><figure class="vid"><a class="frame" href="https://www.youtube.com/watch?v=uIDEicMlgsQ" data-yt="uIDEicMlgsQ" target="_blank" rel="noopener" aria-label="Watch «Imaginación perfecta e imperfecta · <i>Tripurā Rahasya</i>» on YouTube"><img src="../blog/img/videos/tripura-rahasya.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a><figcaption><a href="https://www.youtube.com/watch?v=uIDEicMlgsQ" target="_blank" rel="noopener">Imaginación perfecta e imperfecta · <i>Tripurā Rahasya</i></a></figcaption></figure></li><li><figure class="vid"><a class="frame" href="https://www.youtube.com/watch?v=CalDaAUN7lI" data-yt="CalDaAUN7lI" target="_blank" rel="noopener" aria-label="Watch «Todo está tejido en la Diosa · <i>Devī Atharvaśīrṣa</i>» on YouTube"><img src="../blog/img/videos/devi-atharvasirsa.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a><figcaption><a href="https://www.youtube.com/watch?v=CalDaAUN7lI" target="_blank" rel="noopener">Todo está tejido en la Diosa · <i>Devī Atharvaśīrṣa</i></a></figcaption></figure></li></ul>
+        <p>Playlists:</p>
+        <ul class="listas"><li><a href="https://www.youtube.com/playlist?list=PLV5Gnxqh9tFE" target="_blank" rel="noopener">Vimarsha Madrid y España</a> <span>· start here</span></li><li><a href="https://www.youtube.com/playlist?list=PLLwT5-bepSP8" target="_blank" rel="noopener">Bhakti: el <i>guru</i> y la gracia</a> <span>· <i>dīkṣā</i>, <i>śraddhā</i>, <i>paramparā</i>, surrender</span></li><li><a href="https://www.youtube.com/playlist?list=PLMLb2Ok7yFGI" target="_blank" rel="noopener">Filosofía no dual: <i>Trika</i>, <i>Vedānta</i> y la Diosa</a> <span>· excerpts and full talks</span></li><li><a href="https://www.youtube.com/playlist?list=PLLT5hrtYgmgk" target="_blank" rel="noopener">Linaje <i>Sarvāmnāya</i> y práctica tántrica</a> <span>· <i>paramparā</i>, mantra, <i>nyāsa</i></span></li></ul>
+        <p class="cta two"><a class="btn" href="https://www.youtube.com/@vimarshaespana?sub_confirmation=1" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Subscribe to the channel</a><a class="btn ghost" href="https://www.youtube.com/@vimarshaespana/shorts" target="_blank" rel="noopener">See all videos</a></p>
       </div>
     </section>
 
@@ -319,6 +349,21 @@ html.splash-on body{overflow:hidden}
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener('resize',fit);
 })();
+</script>
+<script>
+/* Vídeos: the YouTube player only loads (with its cookies) when someone presses play; ctrl/cmd-click opens YouTube */
+document.querySelectorAll('.vid .frame[data-yt]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.button) return;
+    e.preventDefault();
+    var box=document.createElement('div'); box.className='frame';
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';
+    f.title=a.getAttribute('aria-label')||'Vídeo de YouTube';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+    box.appendChild(f); a.replaceWith(box);
+  });
+});
 </script>
 </body>
 </html>
