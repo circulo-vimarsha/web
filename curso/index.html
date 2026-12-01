@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Curso · Vimarsha España</title><link rel="icon" type="image/png" href="../blog/img/favicon.png">
+<style>
+:root{--paper:#fff;--tint:#f6f3ef;--ink:#1d1c1f;--muted:#56535a;--accent:#7b1e2b;--line:#ddd7cf;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--tint);color:var(--ink);
+  font-family:"Source Serif 4","Iowan Old Style",Georgia,serif;font-size:17px;line-height:1.6;border-top:5px solid var(--accent);padding:24px 16px}
+.card{width:min(100%,420px);background:var(--paper);border:1px solid var(--line);padding:28px 26px 24px;text-align:center}
+.card img{height:72px;width:auto}
+.k{font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-top:12px}
+h1{font-size:22px;font-weight:600;margin:4px 0 14px;line-height:1.25}
+p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+form{display:flex;gap:8px;margin-top:6px}
+input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:#fff}
+input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+button{font:600 15px "Source Sans 3","Segoe UI",system-ui,sans-serif;padding:10px 18px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}
+.msg{min-height:1.4em;margin:12px 0 0;font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:14.5px;color:var(--accent)}
+.foot{margin-top:18px;font-size:13.5px}.foot a{color:var(--accent)}
+</style></head><body>
+<main class="card">
+  <img src="../blog/img/logo.png" alt="Vimarsha España">
+  <div class="k">Vimarsha España · Curso</div>
+  <h1>Introducción al Tantra Sarvāmnāya</h1>
+  <p>Esta sección es privada. Escribe la contraseña que te ha dado el círculo.</p>
+  <form id="f" autocomplete="on">
+    <input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña" required>
+    <button id="go">Entrar</button>
+  </form>
+  <div class="msg" id="msg" role="status"></div>
+  <p class="foot">¿No la tienes? Escribe a <a href="mailto:contacto@vimarsha.es">contacto@vimarsha.es</a></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const volver = new URLSearchParams(location.search).get('volver') || 'index.html';
+const goIn = () => location.replace('c/' + volver.replace(/^\/+/, ''));
+
+function db() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('curso-vimarsha', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('k');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function keep(k) {
+  const d = await db();
+  await new Promise((res, rej) => { const t = d.transaction('k', 'readwrite'); t.objectStore('k').put(k, 'key'); t.oncomplete = res; t.onerror = () => rej(t.error); });
+}
+const hex = s => new Uint8Array(s.match(/../g).map(h => parseInt(h, 16)));
+
+if (!('serviceWorker' in navigator) || !window.crypto || !crypto.subtle) {
+  $('msg').textContent = 'Este navegador no puede abrir el curso (¿ventana privada?). Prueba en una ventana normal de Chrome, Safari o Firefox.';
+  $('go').disabled = true;
+} else if (!location.search) {
+  // already entered on this device: straight in
+  navigator.serviceWorker.getRegistration('./').then(r => { if (r && r.active) goIn(); });
+}
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('go').disabled = true; $('msg').textContent = 'Comprobando…';
+  try {
+    const lock = await (await fetch('s/lock.json', { cache: 'no-cache' })).json();
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode($('pw').value.trim()), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: hex(lock.salt), iterations: lock.iterations }, base, 512);
+    const key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['decrypt']);
+    const m = new Uint8Array(await (await fetch('s/m.bin', { cache: 'no-cache' })).arrayBuffer());
+    try { await crypto.subtle.decrypt({ name: 'AES-GCM', iv: m.subarray(0, 12) }, key, m.subarray(12)); }
+    catch (_) { $('msg').textContent = 'Contraseña incorrecta.'; $('go').disabled = false; $('pw').select(); return; }
+    await keep(key);
+    const reg = await navigator.serviceWorker.register('sw.js', { scope: './' });
+    await navigator.serviceWorker.ready;
+    (reg.active || reg.waiting || reg.installing).postMessage('reset');
+    goIn();
+  } catch (err) {
+    $('msg').textContent = 'No se ha podido abrir el curso: ' + err.message;
+    $('go').disabled = false;
+  }
+});
+</script>
+</body></html>
